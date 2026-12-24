@@ -1,0 +1,313 @@
+{
+  "mode": "official-c2c",
+  "appId": "",
+  "botOpenid": "",
+  "botMemberOpenids": [],
+  "appSecret": "",
+  "intents": [
+    "C2C_MESSAGE_CREATE",
+    "GROUP_AT_MESSAGE_CREATE",
+    "GROUP_MESSAGE_CREATE"
+  ],
+  "announce": {
+    "enabled": true,
+    "items": [
+      "群聊更克制：@ 也不一定秒回，插话变少",
+      "默认只回一两句，需要时才多说",
+      "打字节奏放慢，更像真人在敲",
+      "说“发点表情包”也会真的发图"
+    ]
+  },
+  "allowGroups": true,
+  "allowedOpenIds": [],
+  "allowedGroupIds": [],
+  "ignoreBots": true,
+  "ignoreBotOpenIds": [],
+  "ignoreBotNamePatterns": [
+    "机器人",
+    "小助手",
+    "助手Bot",
+    "Bot",
+    "GPT",
+    "AI助理"
+  ],
+  "groupMaxContextTurns": 20,
+  "groupRateLimitMsPerMember": 3000,
+  "groupRateLimitMsPerGroup": 2000,
+  "emoji": {
+    "enabled": true,
+    "scope": "cloud"
+  },
+  "vision": {
+    "enabled": true,
+    "scope": "cloud",
+    "model": "deepseek-flash",
+    "maxTokens": 2000,
+    "maxImages": 2,
+    "maxBytes": 5242880,
+    "timeoutMs": 60000
+  },
+  "tts": {
+    "enabled": true,
+    "scope": "cloud",
+    "provider": "mimo",
+    "baseURL": "https://api.xiaomimimo.com/v1",
+    "endpoint": "https://api.xiaomimimo.com/v1/chat/completions",
+    "model": "mimo-v2.5-tts",
+    "voice": "mimo_default",
+    "format": "mp3",
+    "maxChars": 200,
+    "perUserDaily": 0,
+    "timeoutMs": 60000,
+    "apiKeyFile": "",
+    "chain": [
+      "cosyvoice",
+      "mimo",
+      "sapi"
+    ],
+    "onlyVoice": true,
+    "mimoTimeoutMs": 20000,
+    "local": {
+      "baseURL": "http://127.0.0.1:8092",
+      "voice": "_default",
+      "speed": 1,
+      "instruct": "",
+      "seed": 0,
+      "timeoutMs": 15000
+    },
+    "sapi": {
+      "enabled": true,
+      "voice": "Huihui",
+      "timeoutMs": 20000,
+      "mp3Helper": "",
+      "python": ""
+    }
+  },
+  "replySplit": {
+    "enabled": true,
+    "scope": "cloud",
+    "mode": "marker",
+    "markerOpen": "<",
+    "markerClose": ">",
+    "maxLen": 180,
+    "maxParts": 1,
+    "minPartChars": 8,
+    "delayMinMs": 300,
+    "delayMaxMs": 800
+  },
+  "infinity": {
+    "enabled": false,
+    "ignoreFullMessagesWhenOff": true,
+    "mode": "vector",
+    "alwaysReplyGroups": [],
+    "active": {
+      "enabled": true,
+      "windowMs": 180000,
+      "threshold": 0.45,
+      "refreshOnHit": true
+    },
+    "vector": {
+      "baseURL": "http://127.0.0.1:8095",
+      "model": "Qwen3-Embedding-0.6B-Q8_0",
+      "threshold": 0.6,
+      "anchors": [
+        "大肥鱼",
+        "本鱼",
+        "鱼鱼在不",
+        "机器人",
+        "小助手在吗",
+        "bot",
+        "在不在",
+        "出来冒个泡",
+        "醒醒别睡了",
+        "帮忙查一下",
+        "帮我看看这个问题",
+        "这个该怎么弄",
+        "有没有办法解决",
+        "能不能帮我查一下",
+        "求问一下",
+        "想问个问题",
+        "谁知道这个怎么办",
+        "能不能问你个事",
+        "拜托帮个忙",
+        "你是谁",
+        "这个机器人怎么用",
+        "你知道这个吗",
+        "这个是什么原理",
+        "能解释一下吗",
+        "为什么会这样",
+        "原理是什么",
+        "这两个有什么区别",
+        "有没有教程",
+        "举个例子说明",
+        "帮我写一段",
+        "帮我翻译一下",
+        "帮我整理一下",
+        "帮我算一下",
+        "帮我总结一下",
+        "生成一个",
+        "写一个文案",
+        "做个表格",
+        "你觉得怎么样",
+        "这个方案好不好",
+        "这个行不行",
+        "这个靠谱吗",
+        "选哪个好",
+        "有什么建议",
+        "值不值得",
+        "推荐一个方案",
+        "好难啊",
+        "崩溃了",
+        "救命啊",
+        "笑死我了",
+        "绷不住了",
+        "太离谱了",
+        "这什么鬼"
+      ],
+      "timeoutMs": 3000,
+      "cacheSize": 512,
+      "_floor_comment": "v1.11.0 向量 floor：相似度低于该值的非关键词消息不生成（省钱、不打扰）；keyword 命中照旧放行。modelDecide.enabled=true 时 score∈[floor,threshold) 也会生成给模型自决。",
+      "floor": 0.45
+    },
+    "_modelDecide_comment": "v1.11.0 模型自决接话（C 混合 B）：过 floor 后不强制回复，本次请求提示词末尾追加「接话判定」指令（不写人设文件）；模型只回哨兵=不发送。enabled=false 退回「过 floor 即回复」。forceOnAt/forceOnPrivate=true 时该场景退回强制回复。",
+    "modelDecide": {
+      "enabled": true,
+      "sentinel": "[[PASS]]",
+      "passBias": "balanced",
+      "forceOnAt": true,
+      "forceOnPrivate": false
+    },
+    "_silenceDebt_comment": "v1.11.0 沉默负债惩罚：模型 PASS 时 debt += score（keyword 无向量分按 0.6）、passStreak++；真回复后 debt*=0.3 且 passStreak=0；距 lastTs 每满 timeDecayIntervalMs 乘 timeDecayFactor（读时惰性算，无定时器）；debt>=punishThreshold 时强制回复一次（不注入哨兵指令）；debt 封顶 maxDebt。状态文件 state\\silence-debt.json，key=group:<groupId> / user:<userId>。",
+    "silenceDebt": {
+      "enabled": true,
+      "punishThreshold": 3,
+      "maxDebt": 12,
+      "keywordScore": 0.6,
+      "replyDecay": 0.3,
+      "timeDecayFactor": 0.9,
+      "timeDecayIntervalMs": 600000
+    },
+    "p": 0.1,
+    "perGroupPerMinute": 2,
+    "memberCooldownMs": 60000,
+    "memoryPerGroup": 200,
+    "keywords": [],
+    "platform": {
+      "groupFullMessage": false
+    }
+  },
+  "memory": {
+    "enabled": true,
+    "persist": true,
+    "dir": "state\\history",
+    "groupDir": "state\\groupmem",
+    "maxTurns": 20,
+    "idleExpireMs": 1800000,
+    "flushDebounceMs": 1500
+  },
+  "quota": {
+    "enabled": true,
+    "perUserDaily": 100000,
+    "perGroupDaily": 1000000,
+    "warnAtRatio": 0.9,
+    "ownerExempt": true,
+    "exemptOpenIds": []
+  },
+  "kb": {
+    "cloudNoCompress": true,
+    "injectMode": "model"
+  },
+  "nativeWeb": {
+    "enabled": true,
+    "endpoint": "https://api.deepseek.com/v1/tools/search",
+    "count": 5,
+    "needContent": false,
+    "maxCharsPerResult": 420,
+    "totalChars": 2000,
+    "timeoutMs": 12000,
+    "fallbackToLocalWeb": false
+  },
+  "peakValleyRouting": {
+    "enabled": false,
+    "peak": {
+      "upstream": "mimo",
+      "from": "08:30",
+      "to": "00:30"
+    },
+    "valley": {
+      "upstream": "deepseek"
+    }
+  },
+  "model": {
+    "baseURL": "http://127.0.0.1:8085/v1",
+    "model": "deepseek-flash-kb",
+    "localModelName": "glm-4-9b",
+    "apiKey": "sk-local",
+    "maxTokens": 1000,
+    "timeoutMs": 90000,
+    "temperature": 0.85,
+    "thinking": {
+      "type": "enabled",
+      "budget_tokens": 256
+    }
+  },
+  "personaInjection": {
+    "style": "user",
+    "kbUsePersona": true,
+    "rawUsePersona": false
+  },
+  "fallbackModel": {
+    "baseURL": "https://api.deepseek.com/v1",
+    "model": "deepseek-chat",
+    "apiKeyFile": "",
+    "maxTokens": 900,
+    "timeoutMs": 60000
+  },
+  "personaFile": "../persona/system-prompt-official.txt",
+  "personaByRoute": {
+    "local": "../persona/system-prompt.txt"
+  },
+  "personaLimitChars": 6000,
+  "sandbox": false,
+  "logDir": "logs",
+  "rateLimitMsPerUser": 3000,
+  "rateLimitReply": {
+    "private": "别急嘛老大，本鱼还没咽下去呢，两秒后再发～",
+    "group": "本鱼在喘口气，隔两秒再喊本鱼嘛～"
+  },
+  "maxContextTurns": 20,
+  "contextTokenBudget": 65536,
+  "contextTokenBudgetByRoute": {
+    "local": 24576,
+    "kb": 24576,
+    "raw": 24576
+  },
+  "context": {
+    "maxTokens": 200000,
+    "trimRatio": 0.58,
+    "trimMinRound": 20,
+    "trimMaxRound": 40
+  },
+  "session": {
+    "mode": "shared"
+  },
+  "identity": {
+    "shared": {
+      "enabled": true,
+      "groups": [],
+      "sharedInject": 6,
+      "groupInject": 6
+    }
+  },
+  "reply": {
+    "observe": {
+      "enabled": true,
+      "p": 0.15
+    },
+    "at": {
+      "skipChance": 0.1,
+      "delayMinMs": 600,
+      "delayMaxMs": 3500
+    }
+  }
+}

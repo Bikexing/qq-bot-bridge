@@ -1,0 +1,18 @@
+{
+  "selfId": 0,
+  "wsBaseURL": "ws://127.0.0.1:3001",
+  "httpBaseURL": "http://127.0.0.1:3000",
+  "token": "",
+  "modelBaseURL": "http://127.0.0.1:8085/v1",
+  "model": "deepseek-flash-kb",
+  "temperature": 0.85,
+  "maxTokens": 800,
+  "timeoutMs": 90000,
+  "maxTurns": 16,
+  "personaFile": "persona/system-prompt-official.txt",
+  "logFile": "logs/onebot.log",
+  "reconnectMs": 5000,
+  "groupAllowlist": [],
+  "mergeWindowMs": 4000,
+  "silenceMs": 60000
+}

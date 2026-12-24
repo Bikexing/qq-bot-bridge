@@ -1,0 +1,34 @@
+# dependencies
+node_modules/
+
+# runtime state & data (databases, histories, stickers, quotas, caches)
+official/state/
+napcat-bridge/state/
+state/
+logs/
+official/logs/
+napcat-bridge/logs/
+*.log
+*.pid
+*.db
+*.db-shm
+*.db-wal
+
+# local credentials / overrides
+.env
+.env.*
+*.key
+config.local.json
+napcat-bridge/config.test.json
+
+# editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# backups & scratch
+*.bak
+*.bak-*
+*.tmp
+_tmp*/
